@@ -1,0 +1,18 @@
+/* The three short points added above the home page Sign up button (plan 4, PG-01). Kept apart from
+   the ported design CSS so the screen's own styles stay exactly as drawn. */
+:where(.studio-screen-home) .dn-points {
+  margin: 0 0 calc(28px * var(--space-scale, 1));
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: calc(12px * var(--space-scale, 1));
+  max-width: 34em;
+}
+:where(.studio-screen-home) .dn-points li {
+  display: flex;
+  gap: calc(12px * var(--space-scale, 1));
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.5;
+  color: hsl(var(--foreground));
+}

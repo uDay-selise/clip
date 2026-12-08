@@ -6,6 +6,7 @@ import { useT } from "../../lib/i18n/LocalizationProvider";
 import { usePageWording } from "../content/pageWording";
 import { useEnterShop } from "../shop-entry/useEnterShop";
 import "./HomeScreen.css";
+import "./HomePoints.css";
 
 const PREVIEW = [
   { name: "home.preview1Name", body: "home.preview1Body", price: "home.preview1Price" },
@@ -86,6 +87,32 @@ export function HomeScreen({ onNavigate }: { onNavigate?: (path: string) => void
             <span className="ds-eyebrow">{t("home.eyebrow")}</span>
             <h1>{t("home.headingLead")} <em>{t("home.headingAccent")}</em></h1>
             <p className="dn-lead">{intro}</p>
+            <ul className="dn-points">
+              <li>
+                <span className="dn-dot" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                    <path d="m5 12 5 5 9-9" />
+                  </svg>
+                </span>
+                <span>{t("home.point1")}</span>
+              </li>
+              <li>
+                <span className="dn-dot" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                    <path d="m5 12 5 5 9-9" />
+                  </svg>
+                </span>
+                <span>{t("home.point2")}</span>
+              </li>
+              <li>
+                <span className="dn-dot" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                    <path d="m5 12 5 5 9-9" />
+                  </svg>
+                </span>
+                <span>{t("home.point3")}</span>
+              </li>
+            </ul>
             <div className="ds-row">
               <button className="ds-btn ds-btn-lg" onClick={signUp} aria-busy={pending}>{signUpLabel}</button>
               {" "}

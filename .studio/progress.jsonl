@@ -1,0 +1,5 @@
+{"type":"step_started","step":"T07"}
+{"type":"check_verified","check":"PG-01 AC1","by":"ran","how":"Rendered HomeScreen in jsdom from real source; found headline \"Good things, fair prices.\", intro, three .dn-points items (goods, pounds, Sign up way) and a \"Sign up\" button."}
+{"type":"check_verified","check":"PG-01 AC2","by":"ran","how":"Clicked the hero Sign up button in jsdom; startLogin called redirectToProvider (hosted sign-in, same as Donkey app) and set return-to /."}
+{"type":"check_verified","check":"PG-01 AC3","by":"ran","how":"DOM order in hero column: h1, intro, ul.dn-points, button row, then art; media query stacks text column first on phones."}
+{"type":"step_done","step":"T07"}
