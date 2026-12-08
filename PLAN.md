@@ -1,9 +1,10 @@
-# Plan · T07 change home page
+# Plan · T08 it should be toys page
 
-Step this run builds: T07. Covers PG-01 (See the home page).
+Step this run builds: T08. The shop's catalogue page becomes the Toys page.
 
-## T07 change home page (PG-01)
-- [x] Add three short points under the headline (no skill)
-- [x] Move the Sign up button below the points (no skill)
-- [x] Verify PG-01 AC1-AC3 (no skill)
-- [x] Check and build app
+## T08 it should be toys page (no skill)
+- [x] Rename the products page and its links to Toys (no skill)
+- [x] Reword the toys page, its empty line and counts for toys (no skill)
+- [x] Show toy items in the home shop preview (no skill)
+- [x] Push the updated words to the app's translation module (blocks-localization-configuration)
+- [ ] Check and build app (no skill)

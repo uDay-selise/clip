@@ -1,0 +1,10 @@
+{"type":"step_started","step":"T08"}
+{"type":"feature_started","feature":"PR-01"}
+{"type":"check_verified","check":"T08 toys page shows Toys in the top menu","by":"ran","how":"Rendered the real ProductsScreen under jsdom: nav links include 'Toys' and not 'Products', h1 is 'Toys worth making room for.'"}
+{"type":"check_verified","check":"T08 toys page empty line","by":"ran","how":"Same jsdom render: page shows 'Our toys are on their way. Check back soon.' (and the toys count labels) when no toys are visible."}
+{"type":"check_verified","check":"T08 home shop preview shows toys","by":"ran","how":"Rendered the real HomeScreen: preview shows 'Wooden building blocks / Stuffed bunny / Matching card game' and 'Toys in the shop now', no 'Stoneware mug'."}
+{"type":"check_verified","check":"PR-01 AC1 price shows £12.50","by":"read","how":"src/features/products/products.ts priceInPounds formats pence to two decimals with a pound sign (£12.50 for 1250); unchanged by this step."}
+{"type":"check_verified","check":"PR-01 AC2 only visible toys show","by":"read","how":"readVisibleProducts filters product.visible === true before rendering; unchanged by this step."}
+{"type":"check_verified","check":"T08 translation words published","by":"ran","how":"blocks localization push --module app-bec07a69 --language en --yes reported isSuccess true, 149 keys (148 updated, 1 created)."}
+{"type":"assumption","feature":"PR-01","text":"'it should be toys page' read as making the shop's catalogue the Toys page: renamed the nav label and links to Toys and reworded the visitor catalogue, home preview and about shelf for toys. Kept brand Donkey, routes and the editors' area labels unchanged."}
+{"type":"step_done","step":"T08"}
