@@ -1,4 +1,0 @@
-{"type":"step_started","step":"T06"}
-{"type":"feature_started","feature":"T06"}
-{"type":"check_verified","check":"T06 AC1","by":"ran","how":"Built bundle grep: dist CSS holds --primary:22.6 88% 41.2% (#c54a0d) and no 15.1 100% 61% / ff6a38 anywhere; nav and button tokens derive from --primary so they follow."}
-{"type":"step_done","step":"T06"}

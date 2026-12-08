@@ -1,16 +1,18 @@
 {
-  "plan": 3,
-  "title": "Deeper main colour",
+  "plan": 2,
+  "title": "Readable footer labels",
   "buildNow": [
-    "T06"
+    "T05"
   ],
   "steps": [
     {
-      "key": "T06",
-      "title": "Deeper main colour",
+      "key": "T05",
+      "title": "Rebuild the Footer as redrawn",
       "covers": [],
-      "redraws": null,
-      "doneWhen": "The app does what the owner asked: i want to change the color",
+      "redraws": [
+        "part:footer"
+      ],
+      "doneWhen": "The Footer in the app matches its new design, and everything on it works as before.",
       "built": false
     }
   ],
