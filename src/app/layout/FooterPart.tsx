@@ -41,7 +41,7 @@ export function FooterPart({ onNavigate }: { onNavigate?: (path: string) => void
               </div>
             </div>
             <div>
-              <span className="ds-label-caps site-foot-cap">{t("contact.eyebrow")}</span>
+              <span className="ds-label-caps site-foot-cap">{t("footer.reach")}</span>
               <div className="site-foot-contact" style={{ marginTop: "calc(12px * var(--space-scale, 1))" }}>
                 {email ? <a href={`mailto:${email}`}>{email}</a> : null}
                 {phone ? <a href={`tel:${phone.replace(/[^+0-9]/g, "")}`}>{phone}</a> : null}

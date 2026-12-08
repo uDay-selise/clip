@@ -129,6 +129,7 @@ export const defaultDictionary = {
   "contact.backHome": "Go to the home page",
   "footer.line": "Everyday goods and small prices from Donkey.",
   "footer.pages": "The pages",
+  "footer.reach": "Reach Donkey",
   "footer.base": "Donkey shop. Prices in pounds.",
   "editor.kicker": "Editors' area",
   "editor.heading": "Keep the shop looking sharp.",
