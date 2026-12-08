@@ -1,20 +1,32 @@
 {
-  "plan": 2,
-  "title": "Readable footer labels",
+  "plan": 4,
+  "title": "change home page",
   "buildNow": [
-    "T05"
+    "T07"
   ],
   "steps": [
     {
-      "key": "T05",
-      "title": "Rebuild the Footer as redrawn",
-      "covers": [],
-      "redraws": [
-        "part:footer"
+      "key": "T07",
+      "title": "change home page",
+      "covers": [
+        "PG-01"
       ],
-      "doneWhen": "The Footer in the app matches its new design, and everything on it works as before.",
+      "redraws": null,
+      "doneWhen": "The app does what the owner asked: change home page",
       "built": false
     }
   ],
-  "features": []
+  "features": [
+    {
+      "key": "PG-01",
+      "name": "See the home page",
+      "area": "Pages",
+      "change": "change",
+      "checks": [
+        "PG-01 AC1",
+        "PG-01 AC2",
+        "PG-01 AC3"
+      ]
+    }
+  ]
 }

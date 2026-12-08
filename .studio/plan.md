@@ -1,11 +1,18 @@
-# Plan 2 · Readable footer labels
+# Plan 4 · change home page
 
-The shared footer gets darker labels so the small headings, address and contact links are easy to read on every page.
+The hello page now adds three short points under the headline: what Donkey sells, that prices are in pounds, and that Sign up is the way into the shop. The Sign up button sits under them and still leads into the shop.
+
+**What this plan does**
+- Changes PG-01 See the home page
+
+**Built with (Blocks)**: what the plan says each feature uses and why. `.studio/blocks-usage.md` starts from these lines: keep each, and add what a feature needs that they miss.
+- PG-01 See the home page
+  - public records: Shows the home page wording the team keeps, so shoppers read it without signing in.
 
 **Build steps**
-- [ ] **T05 Rebuild the Footer as redrawn** — Builds the Footer as redrawn in this plan (`.studio/designs/`). What it does stays the same. Done when The Footer in the app matches its new design, and everything on it works as before.
+- [ ] **T07 change home page** — Covers PG-01 (See the home page). Done when The app does what the owner asked: change home page
 
-Build now: T05
+Build now: T07
 
 ## The project
 
