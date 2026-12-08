@@ -38,8 +38,8 @@ These don't change anything, so there's no caveat to apply:
 |---|---|
 | `iam.users.get(id, { organizationId? })` | One user record, optionally scoped to an org. |
 | `iam.users.list(request)` | Paged/filtered user query. **This is a POST-read contract** — `list` sends `{ pageNo, pageSize, filter, search, ... }` as a POST body, it is not a GET. |
-| `iam.users.emailAvailable(query)` | Public duplicate-email check for invite/signup forms. No auth needed. |
-| `iam.users.exists(email)` | Existence check by email. |
+| `iam.users.emailAvailable(query)` | Duplicate-email check for invite forms. Needs a signed-in user with `blocks-iam::iam::email-available`; not callable before sign-in. |
+| `iam.users.exists(email)` | Existence check by email. Needs `blocks-iam::iam::users`. |
 
 ```ts
 const page = await blocksClient.iam.users.list({ pageNo: 1, pageSize: 20, search: "jane" });
@@ -55,7 +55,7 @@ Every method below mutates a real account. Before calling any of them, restate t
 | `iam.users.create(request)` | Invites/provisions a user in the active tenant/organization. |
 | `iam.users.update(id, request)` | Edits an IAM profile's fields. Sparse patch: an omitted or `null` field keeps the stored value, `""`/`[]` clears it. Roles, permissions and MFA state are ignored by this endpoint (the server only logs a warning) -- change access with `updateAccess` and MFA through the MFA methods. |
 | `iam.users.deactivate(request)` | Removes access without deleting the record. |
-| `iam.users.activate(request)` | Restores access for a previously deactivated account. |
+| `iam.users.activate({ userId, reason })` | Restores access for a previously deactivated account. `reason` is required — IAM answers 400 without it (`deactivate` needs only `userId`). |
 | `iam.users.updateAccess(request)` | Grants or changes roles/permissions/org access for a user. |
 | `iam.users.revokeAccess(request)` | Removes roles/permissions/org access from a user. |
 
@@ -88,10 +88,10 @@ Reads — no confirmation needed:
 
 | Command | What it does |
 |---|---|
-| `blocks iam users list [--page 1] [--page-size 20] [--email <e>] [--name <n>] [--organization-id <id>] [--sort-by <field>] [--sort-desc] [--body '<json>'] [--json]` | Paged/filtered user query. There is no `--filter` flag: for any filter beyond the convenience flags, pass `--body '{"filter":{...}}'` — the convenience flags are merged over it. |
+| `blocks iam users list [--page 1] [--page-size 20] [--email <e>] [--name <n>] [--organization-id <id>[,<id>]] [--sort-by <field>] [--sort-desc] [--body '<json>'] [--json]` | Paged/filtered user query. `--organization-id` returns only members of those organizations. There is no `--filter` flag: for any filter beyond the convenience flags, pass `--body '{"filter":{...}}'` (fields: `status: {active, inactive}`, `accountStates`, `roles`, `userIds`, `organizationIds`) — the convenience flags are merged over it. |
 | `blocks iam users get <id> [--organization-id <id>] [--json]` | One user record, optionally scoped to an org. |
-| `blocks iam users exists <email> [--json]` | Existence check by email. |
-| `blocks iam email available <email> [--json]` | Duplicate-email check. |
+| `blocks iam users exists <email> [--json]` | Existence check by email in the selected project: `{ userId, organizationIds }`, `userId` null when absent. |
+| `blocks iam email available <email> [--json]` | Duplicate-email check for the selected project: `isAvailable: true` means `users create` will accept the address. Agrees with `users exists`. Your account's role in the root project needs `blocks-iam::iam::email-available`; without it the command stops with `permission_required`. |
 
 Mutations — every one supports `--dry-run` (print the request body and exit, no call) and requires either `--yes` or a typed `yes` at an interactive prompt before it executes:
 
@@ -99,10 +99,20 @@ Mutations — every one supports `--dry-run` (print the request body and exit, n
 |---|---|
 | `blocks iam users create --email <e>\|--user-name <n> [--first-name] [--last-name] [--password] [--phone-number] [--organization-id] [--roles a,b] [--permissions a,b] [--body '<json>'\|--file <path>] [--dry-run] [--yes] [--json]` | Invites/provisions a user. |
 | `blocks iam users update <id> [--first-name] [--last-name] [--phone-number] [--organization-id] [--body '<json>'\|--file <path>] [--dry-run] [--yes] [--json]` | Edits an IAM profile's fields. The endpoint is a sparse patch: omitted fields are kept, `""` via `--body` clears one. `--roles`/`--permissions`/MFA fields are rejected here (the endpoint ignores them) -- use `access grant` and the MFA commands. |
-| `blocks iam users activate <userId> [--reason <text>] [--dry-run] [--yes] [--json]` | Restores access for a previously deactivated account. |
+| `blocks iam users activate <userId> --reason <text> [--dry-run] [--yes] [--json]` | Restores access for a previously deactivated account. `--reason` is required (IAM records it); without it the command stops with `reason_required`. `deactivate` takes no reason. |
 | `blocks iam users deactivate <userId> [--dry-run] [--yes] [--json]` | Removes access without deleting the record. |
-| `blocks iam users access grant <userId> [--roles a,b] [--permissions a,b] [--organization-id] [--dry-run] [--yes] [--json]` | Grants roles/permissions/org access (requires at least one of `--roles`/`--permissions`). A non-empty list **replaces** that organization's current list; an omitted one is kept. The dry-run prints `current` -- pass the complete set the user should end up with. |
+| `blocks iam users access grant <userId> [--roles a,b] [--permissions a,b] [--organization-id] [--dry-run] [--yes] [--json]` | Grants roles/permissions/org access (requires at least one of `--roles`/`--permissions`). A non-empty list **replaces** that organization's current list; an omitted one is kept. A list that parses empty (`--roles ","`, same for `--permissions`) is refused with `empty_list_flag`, and `--roles ""` counts as omitted: a role or permission list can't be cleared to empty from the CLI. The dry-run prints `current` -- pass the complete set the user should end up with. |
 | `blocks iam users access revoke <userId> [--organization-id] [--dry-run] [--yes] [--json]` | Revokes org access for a user. |
+
+Failure codes of these mutations:
+
+| Code | When | Next step |
+|---|---|---|
+| `user_already_member` | `users create` for an email that is already a member of the organization; nothing is created or changed. | Find the user with `blocks iam users exists <email> --json`, then set their roles with `access grant`. |
+| `default_organization_required` | `users activate` or `users deactivate` run outside the Default organization (either one changes the account in every organization). | It can't be done from this session: it must run from a session in the Default organization. To remove the user from one organization instead, use `access revoke <userId> --organization-id <id>`. |
+| `access_grant_not_allowed` | `access grant` asks for roles or permissions your role may not give this user. | Ask an admin whose role is above the roles being granted. |
+| `empty_list_flag` | `access grant` with a `--roles`/`--permissions` value that parses to an empty list. | Pass the full non-empty set; to take the user out of the organization, use `access revoke`. |
+| `permission_required` | Your role in the root project lacks the command's `blocks-iam::iam::*` permission: `create-users`, `update-user-profiles`, `activate-users`, `deactivate-users`, `manage-user-roles` (grant) or `revoke-user-access` (revoke). The message names the one needed. | Have an admin of the root project add that permission to your role, then `blocks login` again so the token carries it. |
 
 Command segments joined by a space also accept a colon
 (`iam:users:access:grant` etc.); both forms resolve to the same handler. Use

@@ -20,6 +20,7 @@
     "heading": "Space Grotesk Variable",
     "body": "Inter Variable",
     "mono": null,
+    "pickedByOwner": null,
     "files": "public/fonts/look/ (already in the app, with their OFL licences)"
   },
   "colours": {
@@ -31,7 +32,7 @@
     "summary": "main colour #ff6a38"
   },
   "notes": "",
-  "changedSinceLastBuild": true,
+  "changedSinceLastBuild": false,
   "themeSwitch": true,
   "languageSwitch": "auto",
   "tokens": {

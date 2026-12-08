@@ -1,11 +1,11 @@
-# Plan 2 · Readable footer labels
+# Plan 3 · Deeper main colour
 
-The shared footer gets darker labels so the small headings, address and contact links are easy to read on every page.
+The site's main colour changes from the orange #ff6a38 to a deeper orange, #c54a0d, so buttons, links and the small footer labels read clearly on every page. The Bold look and all the page content stay as they are.
 
 **Build steps**
-- [x] **T05 Rebuild the Footer as redrawn** — Builds the Footer as redrawn in this plan (`.studio/designs/`). What it does stays the same. Done when The Footer in the app matches its new design, and everything on it works as before.
+- [ ] **T06 Deeper main colour** — i want to change the color Done when The app does what the owner asked: i want to change the color
 
-No step of this plan is built in this run.
+Build now: T06
 
 ## The project
 

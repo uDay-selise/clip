@@ -10,12 +10,14 @@ Match the task to a skill by the `description` in its `SKILL.md`, then read that
 
 Installed Blocks skills:
 
+- `blocks`
 - `blocks-bootstrap`
 - `blocks-captcha`
 - `blocks-data-gateway-configuration`
 - `blocks-data-gateway-crud`
 - `blocks-data-storage`
 - `blocks-frontend-local-https`
+- `blocks-functions`
 - `blocks-iam-access-control`
 - `blocks-iam-account`
 - `blocks-iam-mfa`
@@ -28,6 +30,7 @@ Installed Blocks skills:
 - `blocks-mail`
 - `blocks-notification`
 - `blocks-notifier`
+- `blocks-proxy`
 - `blocks-release-deployment`
 - `blocks-secrets`
 - `blocks-storage-configuration`
