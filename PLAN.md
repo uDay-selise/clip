@@ -7,4 +7,4 @@ Step this run builds: T08. The shop's catalogue page becomes the Toys page.
 - [x] Reword the toys page, its empty line and counts for toys (no skill)
 - [x] Show toy items in the home shop preview (no skill)
 - [x] Push the updated words to the app's translation module (blocks-localization-configuration)
-- [ ] Check and build app (no skill)
+- [x] Check and build app (no skill)
